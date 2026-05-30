@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "../Style/reg.css";
+import axios from "axios";
 
 const Reg = () => {
   let [name, setName] = useState("");
@@ -11,13 +12,15 @@ const Reg = () => {
   let [country, setCountry] = useState("");
   let [check, setCheck] = useState(false);
 
-  console.log("Name :", name);
-  console.log("Email :", email);
-  console.log("Password :", password);
-  console.log("CPassword :", cpassword);
-  console.log("Gender :", gender);
-  console.log("Dob :", dob);
-  console.log("Country :", country);
+  let API_URL = "http://localhost:5000/Student";
+
+  // console.log("Name :", name);
+  // console.log("Email :", email);
+  // console.log("Password :", password);
+  // console.log("CPassword :", cpassword);
+  // console.log("Gender :", gender);
+  // console.log("Dob :", dob);
+  // console.log("Country :", country);
 
   const validation = () => {
     // should be min3 and max 20 characters
@@ -72,6 +75,15 @@ const Reg = () => {
     if (validation()) {
       alert("Registration Successful");
     }
+    let data = { name, email, password, gender, dob, country };
+    axios
+      .post(API_URL, data)
+      .then(() => {
+        alert("data sent");
+      })
+      .catch(() => {
+        alert("some thing went wrong");
+      });
   };
 
   return (
@@ -171,7 +183,13 @@ const Reg = () => {
           <option value="UAE">UAE</option>
         </select>
 
-        <p><input type="checkbox" onChange={(x) => {setCheck(x.target.checked);}}/>
+        <p>
+          <input
+            type="checkbox"
+            onChange={(x) => {
+              setCheck(x.target.checked);
+            }}
+          />
           i agree to the Terms of Service and Privacy Policy{" "}
         </p>
 
