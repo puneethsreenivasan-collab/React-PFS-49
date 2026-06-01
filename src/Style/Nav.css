@@ -1,0 +1,9 @@
+nav{
+    height: 90px;
+    width: 100%;
+    background-color: #aeabab;
+    box-shadow: 0px 4px 4px rgba(240, 3, 3, 0.25);
+    display:flex ;
+    justify-content: space-around;
+    align-items: center;
+}

@@ -75,6 +75,7 @@ const Reg = () => {
     if (validation()) {
       alert("Registration Successful");
     }
+
     let data = { name, email, password, gender, dob, country };
     axios
       .post(API_URL, data)

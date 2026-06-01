@@ -1,0 +1,26 @@
+.home-container {
+  width: 100%;
+  height: 100vh;
+  background-color: rgb(168, 162, 162);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+.home-home {
+  height: 500px;
+  width: 300px;
+  background-color: black;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-flow: column;
+  border: 1px solid rgb(254, 9, 9);
+}
+
+.home-img {
+  height: 20%;
+  width: 100%;
+  background-color: rgb(8, 50, 220);
+}
